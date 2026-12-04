@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calidad de vídeo</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><div class="logo">▶</div><div><h1>Calidad de vídeo</h1><p>Elige cómo quieres verlo</p></div></header>
+<div class="site-row"><strong id="site">Mediaset Infinity</strong><span id="badge">Por episodio</span></div>
+<label class="toggle"><span id="mode">Filtrar resoluciones</span><input id="enabled" type="checkbox" role="switch" disabled></label>
+<section aria-live="polite"><p class="label" id="selection-label">RESOLUCIONES PERMITIDAS</p><p id="selected" class="value">Consultando…</p><p id="bitrate" class="muted"></p><div class="actual-row"><span>Reproduciendo ahora</span><strong id="actual">—</strong></div><p id="notice" class="muted"></p></section>
+<fieldset id="qualities"><legend>Aceptar estas resoluciones</legend><div id="options">Reproduce un vídeo para ver sus opciones.</div></fieldset>
+<p id="selection-help" class="muted">Marca varias para permitir cambios automáticos. Tu selección se guarda para este episodio.</p>
+<button id="apply" disabled>Aplicar selección y recargar</button><button id="reload" class="secondary" disabled>Recargar vídeo</button><p id="message" role="status"></p>
+<footer id="footer-note">Los cambios se aplican al recargar. Desactiva los antiguos Overrides de DevTools.</footer><script src="popup.js"></script></body></html>
