@@ -1,4 +1,4 @@
-CALIDAD · Mediaset e Instagram — 2.1.0
+CALIDAD · Mediaset e Instagram — 2.2.0
 
 Instalación: descomprime el ZIP en una carpeta permanente. En chrome://extensions activa Modo desarrollador y elige Cargar descomprimida. Selecciona la carpeta que contiene manifest.json.
 Desactiva las DOS extensiones anteriores para evitar interceptar el mismo manifiesto varias veces. Después recarga las páginas abiertas de Mediaset e Instagram.
@@ -9,3 +9,4 @@ Instagram: selecciona la mayor resolución y bitrate dentro de cada conjunto com
 
 La nueva extensión no puede leer los ajustes de las extensiones anteriores: debes volver a elegir tus preferencias. No se envían datos a servidores externos. Solo tiene acceso a Mediaset Infinity España e Instagram. No cambia DRM, audio ni archivos multimedia.
 
+Descargas: consulta README.md. Las pistas separadas se unen en MKV dentro del navegador, con límite de 250 MiB. Mantén abierta la pestaña de descarga.

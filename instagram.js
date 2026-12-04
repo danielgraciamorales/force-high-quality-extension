@@ -10,6 +10,7 @@
     try {
       const root = doc.documentElement;
       if(root?.localName !== 'MPD' || root.namespaceURI !== ns || root.getAttribute('type') !== 'static') return doc;
+      window.postMessage({channel:"quality-download",xml:new XMLSerializer().serializeToString(doc),base:location.href,page:location.href},location.origin);
       const plans = [];
       for(const set of doc.getElementsByTagNameNS(ns,'AdaptationSet')) {
         const reps = Array.from(set.children).filter(n=>n.localName==='Representation');

@@ -118,3 +118,5 @@ el("reload").addEventListener("click", async () => {
     setInterval(refreshStatus,1500);
   } catch(error) { el("selected").textContent = "No se pudo iniciar"; el("message").textContent = error.message; }
 })();
+
+el("download").addEventListener("click",async()=>{if(tabId) await chrome.tabs.create({url:chrome.runtime.getURL("download.html")+"?tab="+tabId});else el("message").textContent="Abre un vídeo de Mediaset o Instagram primero.";});

@@ -1,17 +1,56 @@
 {
   "manifest_version": 3,
-  "name": "Calidad · Mediaset e Instagram",
-  "version": "2.1.0",
+  "name": "Calidad \u00b7 Mediaset e Instagram",
+  "version": "2.2.0",
   "description": "Control de calidad para Mediaset Infinity e Instagram (experimental).",
   "minimum_chrome_version": "111",
-  "permissions": ["storage", "scripting"],
-  "host_permissions": ["https://www.mediasetinfinity.es/*", "https://mediasetinfinity.es/*", "https://www.instagram.com/*"],
-  "background": {"service_worker": "background.js"},
-  "action": {"default_popup": "popup.html", "default_title": "Calidad de vídeo"},
-  "content_scripts": [{
-    "matches": ["https://www.mediasetinfinity.es/*", "https://mediasetinfinity.es/*"],
-    "js": ["drm-status.js", "bridge.js"],
-    "run_at": "document_start",
-    "all_frames": true
-  }, {"matches":["https://www.instagram.com/*"],"js":["drm-status.js", "instagram-status.js"],"run_at":"document_start"}]
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.mediasetinfinity.es/*",
+    "https://mediasetinfinity.es/*",
+    "https://www.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Calidad de v\u00eddeo"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.mediasetinfinity.es/*",
+        "https://mediasetinfinity.es/*"
+      ],
+      "js": [
+        "download-bridge.js",
+        "drm-status.js",
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "download-bridge.js",
+        "drm-status.js",
+        "instagram-status.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
 }

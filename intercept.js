@@ -42,7 +42,8 @@
         /\.mpd$/i.test(parsed.pathname);
     } catch { return false; }
   }
-  function apply(text, via, heights) {
+  function apply(text, via, heights, base) {
+    window.postMessage({channel:"quality-download",xml:text,base:new URL(base || location.href,location.href).href,page:location.href},location.origin);
     if (heights === undefined) {
       report({tracks: [], removed: 0, reason: "No se pudieron leer las preferencias: se usa el original"}, via);
       return null;
@@ -67,7 +68,7 @@
     if (!candidate(url) || !original.ok || original.type === "opaque") return original;
     try {
       const heights = await getPreferences(page);
-      const result = apply(await nativeClone.call(original).text(), "fetch", heights);
+      const result = apply(await nativeClone.call(original).text(), "fetch", heights, url);
       if (!result?.removed) return original;
       const headers = new Headers(original.headers);
       headers.delete("content-length");
@@ -107,7 +108,7 @@
         report({ tracks: [], removed: 0, reason: "Tipo de descarga no compatible: se usa el original" }, "XHR");
         return null;
       }
-      const result = apply(text, "XHR", requests.get(xhr)?.heights);
+      const result = apply(text, "XHR", requests.get(xhr)?.heights, xhr.responseURL || requests.get(xhr)?.url);
       if (!result?.removed) return null;
       const item = { text: result.xml };
       if (type === "arraybuffer") item.buffer = new TextEncoder().encode(result.xml).buffer;

@@ -32,7 +32,7 @@ test('Popup shows and clears warning; settings button opens only settings',async
  await get('open-system').click();assert.equal(opened,'chrome://settings/system');
 });
 test('Detector is registered for both supported sites',()=>{
- const m=JSON.parse(source('manifest.json'));assert.equal(m.version,'2.1.0');
+ const m=JSON.parse(source('manifest.json'));assert.equal(m.version,'2.2.0');
  for(const c of m.content_scripts)assert(c.js.includes('drm-status.js'));
  assert(!m.permissions.includes('debugger'));
 });
