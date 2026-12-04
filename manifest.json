@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Calidad · Mediaset e Instagram",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Control de calidad para Mediaset Infinity e Instagram (experimental).",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "scripting"],
@@ -10,8 +10,8 @@
   "action": {"default_popup": "popup.html", "default_title": "Calidad de vídeo"},
   "content_scripts": [{
     "matches": ["https://www.mediasetinfinity.es/*", "https://mediasetinfinity.es/*"],
-    "js": ["bridge.js"],
+    "js": ["drm-status.js", "bridge.js"],
     "run_at": "document_start",
     "all_frames": true
-  }, {"matches":["https://www.instagram.com/*"],"js":["instagram-status.js"],"run_at":"document_start"}]
+  }, {"matches":["https://www.instagram.com/*"],"js":["drm-status.js", "instagram-status.js"],"run_at":"document_start"}]
 }

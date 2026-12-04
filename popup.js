@@ -36,6 +36,7 @@ function renderOptions(available) {
   el("apply").disabled = busy || !el("enabled").checked || !checked().length;
 }
 async function refreshStatus() {
+  await refreshDrmStatus();
   if(instagram) {
     try {
       const s = await chrome.tabs.sendMessage(tabId,{kind:'status'},{frameId:0});
@@ -59,6 +60,16 @@ async function refreshStatus() {
     el("notice").textContent = "La extensión se aplica al cargar la página.";
   }
 }
+async function refreshDrmStatus() {
+  try {
+    const result = await chrome.tabs.sendMessage(tabId, {kind:'getDrmStatus'}, {frameId:0});
+    el('drm-warning').hidden = result?.detected !== true;
+  } catch { el('drm-warning').hidden = true; }
+}
+el('open-system').addEventListener('click', async () => {
+  try { await chrome.tabs.create({url:'chrome://settings/system'}); }
+  catch { el('message').textContent='Abre chrome://settings/system en una pestaña para cambiar la aceleración gráfica.'; }
+});
 el("enabled").addEventListener("change", async () => {
   const checkbox = el("enabled"); checkbox.disabled = true;
   try { await request({kind: "setEnabled", enabled: checkbox.checked}); el("message").textContent = "Guardado. Recarga el vídeo para aplicar el cambio."; }

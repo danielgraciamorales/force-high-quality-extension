@@ -1,6 +1,6 @@
 # Calidad de vídeo · Mediaset e Instagram
 
-Extensión para Chrome (Manifest V3) que permite controlar la selección de calidad del reproductor. Versión 2.0.0. Proyecto independiente, sin afiliación con Meta ni Mediaset.
+Extensión para Chrome (Manifest V3) que permite controlar la selección de calidad del reproductor. Versión 2.1.0. Proyecto independiente, sin afiliación con Meta ni Mediaset.
 
 ## Funciones
 
@@ -40,3 +40,10 @@ Sin telemetría ni servidores propios. Preferencias almacenadas localmente media
 ## Validación
 
 Se realizaron pruebas locales del filtrado y pruebas con mocks del panel para ambos sitios y de los interruptores independientes. Estas comprobaciones no sustituyen una prueba de reproducción con la extensión instalada.
+
+## Aviso de contenido protegido (2.1.0)
+
+El panel muestra un aviso cuando detecta señales EME (`encrypted` o `mediaKeys`) en el vídeo visible seleccionado. Incluye un botón que abre `chrome://settings/system`. Cambiar la aceleración gráfica y reiniciar Chrome son pasos manuales; no eliminan DRM ni garantizan la captura.
+
+La detección funciona independientemente del filtro de calidad. La ausencia de aviso no certifica que el contenido esté libre de DRM. La detección del panel se limita al documento principal y puede no cubrir reproductores incrustados en otros marcos. No se consultan licencias ni claves.
+
