@@ -27,7 +27,10 @@
         for(const t of tracks) if(t!==best) t.r.remove();
         for(const [key,val] of Object.entries({minWidth:best.w,maxWidth:best.w,minHeight:best.h,maxHeight:best.h,minBandwidth:best.b,maxBandwidth:best.b})) if(set.hasAttribute(key)) set.setAttribute(key,String(val));
       }
-      if(plans.length) {status='Manifiesto filtrado: '+plans.map(p=>`${p.best.w} × ${p.best.h}, ${(p.best.b/1000000).toFixed(2)} Mb/s (${p.tracks.length} variantes)`).join('; ');report();}
+      if(plans.length) {
+        window.postMessage({channel:'ig-filter-result',page:location.href,
+          ids:plans.map(p=>p.best.r.id),sizes:plans.map(p=>[p.best.w,p.best.h])},location.origin);
+        status='Manifiesto filtrado: '+plans.map(p=>`${p.best.w} × ${p.best.h}, ${(p.best.b/1000000).toFixed(2)} Mb/s (${p.tracks.length} variantes)`).join('; ');report();}
     } catch { return Reflect.apply(original,this,args); }
     return doc;
   };

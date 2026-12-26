@@ -40,7 +40,7 @@ async function refreshStatus() {
   if(instagram) {
     try {
       const s = await chrome.tabs.sendMessage(tabId,{kind:'status'},{frameId:0});
-      el('selected').textContent = s.status.startsWith('Manifiesto filtrado:') ? 'Filtro aplicado' : 'Sin confirmar';
+      el('selected').textContent = s.matched ? 'Coincide con el máximo' : 'Sin confirmar';
       el('actual').textContent = s.actual;
       el('notice').textContent = s.status;
     } catch { el('selected').textContent='Recarga para empezar'; }
@@ -119,4 +119,7 @@ el("reload").addEventListener("click", async () => {
   } catch(error) { el("selected").textContent = "No se pudo iniciar"; el("message").textContent = error.message; }
 })();
 
-el("download").addEventListener("click",async()=>{if(tabId) await chrome.tabs.create({url:chrome.runtime.getURL("download.html")+"?tab="+tabId});else el("message").textContent="Abre un v�deo de Mediaset o Instagram primero.";});
+el("download").addEventListener("click",async()=>{if(tabId) {
+  try { await chrome.tabs.sendMessage(tabId,{kind:'freezeVideo'},{frameId:0}); } catch {}
+  await chrome.tabs.create({url:chrome.runtime.getURL("download.html")+"?tab="+tabId});
+}else el("message").textContent="Abre un vídeo de Mediaset o Instagram primero.";});
