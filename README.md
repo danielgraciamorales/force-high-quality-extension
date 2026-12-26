@@ -1,6 +1,6 @@
 # Calidad de vídeo · Mediaset e Instagram
 
-Extensión para Chrome (Manifest V3) que permite controlar la selección de calidad del reproductor. Versión 2.2.1. Proyecto independiente, sin afiliación con Meta ni Mediaset.
+Extensión para Chrome (Manifest V3) que permite controlar la selección de calidad del reproductor. Versión 2.3.0. Proyecto independiente, sin afiliación con Meta ni Mediaset.
 
 ## Funciones
 
@@ -48,23 +48,19 @@ El panel muestra un aviso cuando detecta señales EME (`encrypted` o `mediaKeys`
 La detección funciona independientemente del filtro de calidad. La ausencia de aviso no certifica que el contenido esté libre de DRM. La detección del panel se limita al documento principal y puede no cubrir reproductores incrustados en otros marcos. No se consultan licencias ni claves.
 
 
-## Descargas (2.2.0)
+## Descargas (2.3.0)
 
 Pulsa **Descargar vídeo…** y mantén abierta la pestaña de procesamiento. Reproduce primero el vídeo con el filtro activado y recarga la web después de actualizar la extensión. Si hay precargas, selecciona el candidato por duración/resolución; no se garantiza la asociación automática al vídeo visible.
 
 - Archivos HTTPS directos: descarga del archivo original.
 - DASH estático de un periodo: archivos completos SegmentBase, SegmentTemplate (duración o timeline) y SegmentList sin rangos. Se elige la mayor resolución y bitrate; esta elección es independiente de las casillas de reproducción.
-- Audio y vídeo se unen sin recomprimir en MKV mediante FFmpeg.wasm incluido localmente. No requiere instalar programas ni usar servidores de conversión.
-- Máximo 250 MiB de datos de entrada y 10.000 fragmentos por pista. El uso de memoria real puede ser varias veces mayor. Se puede cancelar durante la descarga y el procesamiento.
+- Audio y vídeo se unen sin recomprimir en MKV mediante Mediabunny incluido localmente. No requiere instalar programas ni usar servidores de conversión.
+- Sin límite fijo de bytes. Se mantienen 10.000 fragmentos por pista. Las pistas se escriben por bloques en el almacenamiento privado de Chrome y luego se leen por paquetes para generar el MKV. Reserva aproximadamente el doble del tamaño final en disco. La cuota del navegador y el espacio disponible pueden limitar el proceso. Los temporales se eliminan al terminar o cancelar. Si se cierra la pestaña, se recupera el espacio al iniciar otra descarga procesada. Se puede cancelar durante la descarga y el procesamiento.
 - Se rechazan manifiestos con ContentProtection, directos, varios periodos y estructuras no compatibles. No se descifra DRM. La detección no garantiza reconocer todos los formatos de protección.
 - Solo se aceptan recursos HTTPS de fbcdn.net, cdninstagram.com, mediasetinfinity.es y mitele.es (incluidos subdominios). Otros CDN se indican como no compatibles. Las descargas procesadas admiten redirecciones dentro de los dominios permitidos.
 - Chrome solicita permiso para los orígenes multimedia concretos al pulsar Descargar. `optional_host_permissions` permite solicitar estos permisos; no concede acceso a todas las webs al instalar.
 - Un manifiesto puede caducar; errores HTTP o cookies requeridas pueden impedir la descarga. No se añaden cookies manualmente.
 
-Validación: pruebas locales del analizador y ejecución real del WASM para remultiplexar un vídeo de prueba. El flujo completo con la extensión instalada no se ha verificado en Chrome.
+## Desarrollo
 
-## Componentes de terceros
-
-`vendor/ffmpeg.js` y `vendor/814.ffmpeg.js`: @ffmpeg/ffmpeg 0.12.15, MIT.
-`vendor/ffmpeg-core.js` y `vendor/ffmpeg-core.wasm`: @ffmpeg/core 0.12.10, GPL-2.0-or-later.
-Consulta THIRD_PARTY.md y las licencias incluidas.
+El repositorio incluye el módulo compilado. Para reconstruirlo ejecuta `npm ci` y `npm run build`. Ejecuta `npm test` para las pruebas locales. Consulta THIRD_PARTY.md para las licencias.

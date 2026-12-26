@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"node --test tests/*.test.cjs"},"devDependencies":{"jsdom":"26.1.0"}}
+{"private":true,"scripts":{"test":"node --test tests/*.test.cjs","build":"esbuild mux-source.mjs --bundle --platform=browser --format=iife --global-name=VideoMux --minify --outfile=vendor/mux.js"},"devDependencies":{"esbuild":"0.28.2","jsdom":"29.1.1","mediabunny":"1.66.8"}}

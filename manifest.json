@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Calidad \u00b7 Mediaset e Instagram",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Control de calidad para Mediaset Infinity e Instagram (experimental).",
   "minimum_chrome_version": "111",
   "permissions": [
@@ -51,6 +51,6 @@
     "https://*.fbcdn.net/*", "https://*.cdninstagram.com/*", "https://*.mediasetinfinity.es/*", "https://*.mitele.es/*"
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://*.fbcdn.net https://*.cdninstagram.com https://*.mediasetinfinity.es https://*.mitele.es"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://*.fbcdn.net https://*.cdninstagram.com https://*.mediasetinfinity.es https://*.mitele.es"
   }
 }

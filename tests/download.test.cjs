@@ -13,8 +13,3 @@ assert.throws(()=>w.downloadPlan.safeURL('https://localhost/a','https://www.inst
 assert.throws(()=>w.downloadPlan.safeURL('https://fbcdn.net.evil.example/a','https://www.instagram.com'),/no compatible/);
 const q=w.downloadPlan.plan(item(wrap('<AdaptationSet contentType="video"><Representation width="1080" height="1920" bandwidth="100"><BaseURL>https://video.cdninstagram.com/a.mp4?token=abc</BaseURL><SegmentBase indexRange="10-20"/></Representation></AdaptationSet>')));assert(q.urls[0].endsWith('token=abc'));w.close();
 });
-test('Packaged WebAssembly can remux video without a native executable',async()=>{
-global.self={location:{href:'http://localhost/ffmpeg-core.js'}};
-const base=path.join(root,'vendor');const core=await require(path.join(base,'ffmpeg-core.js'))({wasmBinary:fs.readFileSync(path.join(base,'ffmpeg-core.wasm'))});
-core.exec('-f','lavfi','-i','color=c=black:s=32x32:d=0.1','-c:v','libx264','test.mp4');assert.equal(core.ret,0);core.reset();core.exec('-i','test.mp4','-c','copy','output.mkv');assert.equal(core.ret,0);assert(core.FS.readFile('output.mkv').length>100);
-});

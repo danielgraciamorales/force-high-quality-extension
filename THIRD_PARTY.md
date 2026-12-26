@@ -1,8 +1,5 @@
-# Componentes redistribuidos sin modificaciones
+# Componentes de terceros
 
-- @ffmpeg/ffmpeg 0.12.15 (MIT): https://www.npmjs.com/package/@ffmpeg/ffmpeg/v/0.12.15
-- @ffmpeg/core 0.12.10 (GPL-2.0-or-later): https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10
-- C骴igo fuente, historial y scripts de compilaci髇 upstream: https://github.com/ffmpegwasm/ffmpeg.wasm
-- Scripts de compilaci髇 upstream (rama de desarrollo): https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/build
+El m贸dulo vendor/mux.js incorpora Mediabunny 1.66.8 bajo Mozilla Public License 2.0. El texto se incluye en vendor/LICENSE-mediabunny.txt.
 
-Los archivos de vendor se copiaron de dist/umd de los paquetes npm indicados. Las licencias se incluyen en esta carpeta. No se cargan scripts ni WASM remotos durante la ejecuci髇 de la extensi髇.
+El c贸digo fuente de la dependencia se distribuye en https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz y en https://github.com/Vanilagy/mediabunny. El m贸dulo se genera desde mux-source.mjs con npm ci y npm run build. La extensi贸n no descarga c贸digo en tiempo de ejecuci贸n.
