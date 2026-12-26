@@ -40,7 +40,7 @@ async function refreshStatus() {
   if(instagram) {
     try {
       const s = await chrome.tabs.sendMessage(tabId,{kind:'status'},{frameId:0});
-      el('selected').textContent = s.matched ? 'Coincide con el máximo' : 'Sin confirmar';
+      el('selected').textContent = s.maximum || 'Sin identificar';
       el('actual').textContent = s.actual;
       el('notice').textContent = s.status;
     } catch { el('selected').textContent='Recarga para empezar'; }
@@ -53,7 +53,7 @@ async function refreshStatus() {
     el("selected").textContent = heights.length ? heights.map(h => `${h}p`).join(" · ") : "Esperando un vídeo";
     el("bitrate").textContent = tracks.length ? `${mbps(Math.min(...tracks.map(t=>t.bandwidth)))}–${mbps(Math.max(...tracks.map(t=>t.bandwidth)))} Mb/s disponibles para el reproductor` : "";
     el("actual").textContent = state.actual ? `${state.actual.width} × ${state.actual.height}` : "Todavía no hay imagen";
-    el("notice").textContent = state.manifest?.reason || (tracks.length ? "La elección entre las pistas permitidas depende del reproductor." : "Recarga para detectar el manifiesto. Si la extensión está desactivada, actívala primero.");
+    el("notice").textContent = state.manifest?.reason || (tracks.length ? "El reproductor puede alternar entre las resoluciones que marques." : "Activa la selección de calidad y recarga el vídeo para ver las resoluciones disponibles.");
     renderOptions(state.manifest?.available);
   } catch {
     el("selected").textContent = "Recarga para empezar";
@@ -97,9 +97,9 @@ el("reload").addEventListener("click", async () => {
     if(instagram) {
       el('site').textContent='Instagram'; el('badge').textContent='Experimental';
       el('qualities').hidden=true; el('selection-help').hidden=true; el('apply').hidden=true;
-      el('mode').textContent='Elegir la variante máxima';
-      el('selection-label').textContent='ESTADO DEL FILTRO';
-      el('footer-note').textContent='La integración con Instagram está en pruebas. «Sin confirmar» significa que no se ha detectado un manifiesto filtrado.';
+      el('mode').textContent='Usar la máxima calidad';
+      el('selection-label').textContent='CALIDAD MÁXIMA DISPONIBLE';
+      el('footer-note').textContent='Instagram puede precargar otros vídeos. La calidad máxima se estima por la duración y la resolución del vídeo visible.';
     }
     const settings = await request({kind:"getSettings"});
     el("enabled").checked = settings.enabled; el("enabled").disabled = false;

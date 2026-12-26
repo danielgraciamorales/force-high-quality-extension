@@ -47,14 +47,14 @@
     const candidate=unique.size===1?[...unique.values()][0]:null;
     const best=candidate && parse(candidate).tracks[0];
     const matched=!!best&&filtered.has(best.id)&&best.w===video.videoWidth&&best.h===video.videoHeight;
-    const status=best?'Máximo estimado por duración y resolución: '+best.w+' × '+best.h+
-      '. '+(matched?'La resolución coincide.':'No se ha confirmado la pista máxima en reproducción.'):
-      'No se ha identificado un manifiesto único para el vídeo visible. Puede haber precargas.';
-    const list=candidate?[{...candidate,match:'Coincidencia probable · '}]:
+    const maximum=best ? best.w+' × '+best.h : null;
+    const status=!best?'No se ha podido identificar la calidad máxima de este vídeo.':
+      best.w===video.videoWidth&&best.h===video.videoHeight?'':'Instagram está reproduciendo una resolución diferente.';
+    const list=candidate?[{...candidate,match:'Probable vídeo actual · '}]:
       items.filter(i=>i.page===location.href||similar.includes(i)).map(i=>({...i,match:'Sin verificar · '}));
     const direct=video && /^https:/.test(video.currentSrc) && !video.mediaKeys && !window.videoEncrypted(video)?
       [{url:video.currentSrc,page:location.href,match:'Vídeo visible · '}]:[];
-    return {actual,status,matched,items:list,direct};
+    return {actual,status,maximum,matched,items:list,direct};
   }
   window.igCandidates=useSnapshot=>{
     const value=useSnapshot&&snapshot&&Date.now()-snapshot.time<15000?snapshot.value:selection();
@@ -64,6 +64,6 @@
   chrome.runtime.onMessage.addListener((m,s,reply)=>{
     if(s.id!==chrome.runtime.id)return;
     if(m.kind==='freezeVideo'){snapshot={time:Date.now(),value:selection()};reply(true);}
-    if(m.kind==='status'){const {actual,status,matched}=selection();reply({actual,status,matched});}
+    if(m.kind==='status'){const {actual,status,maximum,matched}=selection();reply({actual,status,maximum,matched});}
   });
 })();

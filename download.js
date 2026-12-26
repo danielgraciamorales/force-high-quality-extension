@@ -10,7 +10,7 @@ if(ambiguous){
 }
 $('start').disabled=!first||ambiguous;
 $('candidates').onchange=()=>{$('start').disabled=!$('candidates').value;};
-status(first?'Selecciona el vídeo y pulsa Descargar.':'No hay una descarga compatible. Reproduce el vídeo con el filtro activado y actualiza la detección.');}catch{status('Recarga la página del vídeo después de actualizar la extensión.');}}
+status(first?'Selecciona el vídeo y pulsa Descargar.':'No hay una descarga compatible. Activa la selección de calidad, reproduce el vídeo y actualiza la lista.');}catch{status('Recarga la página del vídeo después de actualizar la extensión.');}}
 $('refresh').onclick=refresh;
 $('cancel').onclick=()=>{controller?.abort();status('Cancelando…');};
 $('start').onclick=async()=>{

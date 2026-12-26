@@ -16,7 +16,7 @@ test('Reel visible, precarga y cambio de pestaña',()=>{
  const add=(id,sec,width,height)=>w.videoManifests.set(id,{page:w.location.href,xml:'<MPD mediaPresentationDuration="PT'+sec+'S"><Period><Representation id="'+id+'" width="'+width+'" height="'+height+'"/></Period></MPD>'});
  add('first',22,1080,1920);add('current',12,848,1508);add('last',7,720,1280);
  assert.equal(send('status').actual,'848 × 1508');
- assert.match(send('status').status,/848 × 1508/);
+ assert.equal(send('status').maximum,'848 × 1508');
  send('freezeVideo');v.getBoundingClientRect=hidden.getBoundingClientRect.bind(hidden);
  const list=send('downloadCandidates').items;
  assert.equal(list.length,1);assert.match(list[0].xml,/current/);
